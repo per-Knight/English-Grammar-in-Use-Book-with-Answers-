@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>if I knew & I wish I knew</title>
+  <style>
+    :root {
+      --ink: #18313a;
+      --muted: #223c45;
+      --paper: #fffaf0;
+      --teal: #087f82;
+      --teal-soft: #dff3ef;
+      --coral: #e8553f;
+      --coral-soft: #fde5dd;
+      --yellow: #f2ba3b;
+      --line: #cdd9d7;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #d8dfdf;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    }
+    .deck {
+      display: grid;
+      gap: 32px;
+      justify-content: center;
+      padding: 32px;
+    }
+    .card {
+      position: relative;
+      width: 900px;
+      height: 1200px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid #bfc9c8;
+    }
+    .page {
+      position: absolute;
+      right: 42px;
+      bottom: 28px;
+      z-index: 10;
+      color: #28464f;
+      font: 700 22px/1 Arial, sans-serif;
+    }
+    .kicker {
+      color: var(--coral);
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h2 {
+      font-size: 54px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 29px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+    p, li {
+      font-size: 27px;
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+    .en {
+      font-family: Arial, sans-serif;
+      font-weight: 800;
+    }
+    .hl-do { color: var(--teal); }
+    .hl-did { color: var(--coral); }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 88px;
+      padding: 0 42px;
+      color: white;
+      background: var(--ink);
+    }
+    .topbar strong { font-size: 27px; }
+    .topbar span { font-size: 20px; font-weight: 700; }
+    .content { padding: 44px 54px 70px; }
+    .rule {
+      width: 84px;
+      height: 8px;
+      margin: 20px 0 30px;
+      background: var(--yellow);
+    }
+    .band {
+      padding: 30px 34px;
+      border-left: 8px solid var(--teal);
+      background: var(--teal-soft);
+    }
+    .band.coral {
+      border-left-color: var(--coral);
+      background: var(--coral-soft);
+    }
+    .formula {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      align-items: center;
+      gap: 18px;
+      margin: 30px 0;
+    }
+    .formula .box {
+      min-height: 190px;
+      padding: 28px;
+      border: 2px solid var(--line);
+      background: white;
+    }
+    .formula .arrow {
+      text-align: center;
+      font-size: 44px;
+      font-weight: 900;
+    }
+    .big-en {
+      margin: 8px 0 12px;
+      font: 900 32px/1.25 Arial, sans-serif;
+    }
+    .tag {
+      display: inline-block;
+      padding: 7px 14px;
+      color: white;
+      background: var(--teal);
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .tag.coral { background: var(--coral); }
+    .note {
+      color: #18313a;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .example {
+      padding: 22px 0;
+      border-bottom: 2px solid var(--line);
+    }
+    .example:last-child { border-bottom: 0; }
+    .example .enline {
+      font: 800 27px/1.4 Arial, sans-serif;
+    }
+    .example .zh {
+      margin-top: 7px;
+      color: #18313a;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .cover img, .scene img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cover-title {
+      position: absolute;
+      inset: 52px 62px auto;
+      z-index: 2;
+      color: var(--ink);
+      text-align: center;
+    }
+    .cover-title .unit {
+      display: inline-block;
+      padding: 8px 16px;
+      color: white;
+      background: var(--coral);
+      font: 800 22px/1 Arial, sans-serif;
+    }
+    .cover-title h1 {
+      margin-top: 22px;
+      font: 900 72px/1.04 Arial, sans-serif;
+    }
+    .cover-title h1 span:first-child { color: var(--teal); }
+    .cover-title h1 span:last-child { color: var(--coral); }
+    .cover-title .sub {
+      margin-top: 20px;
+      font-size: 29px;
+      font-weight: 800;
+    }
+    .cover-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 28px 54px 32px;
+      color: white;
+      background: rgba(24,49,58,.9);
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .scene .scene-title {
+      position: absolute;
+      left: 50%;
+      top: 34px;
+      transform: translateX(-50%);
+      z-index: 3;
+      padding: 12px 18px;
+      color: white;
+      background: var(--ink);
+      font-size: 23px;
+      font-weight: 800;
+    }
+    .bubble {
+      position: absolute;
+      z-index: 3;
+      width: 390px;
+      padding: 22px 24px;
+      background: rgba(255,255,255,.96);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 rgba(24,49,58,.16);
+    }
+    .bubble .speaker {
+      margin-bottom: 8px;
+      color: var(--coral);
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .bubble .dialogue {
+      font: 900 30px/1.28 Arial, sans-serif;
+    }
+    .bubble .translation {
+      margin-top: 8px;
+      color: #18313a;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .scene.one .b1 { top: 120px; right: 30px; width: 470px; }
+    .scene.one .b2 { left: 35px; bottom: 200px; width: 545px; border-color: var(--teal); }
+    .scene.two .b1 { top: 105px; left: 35px; width: 535px; }
+    .scene.two .b2 { left: 35px; bottom: 200px; width: 635px; border-color: var(--coral); }
+    .scene-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      min-height: 150px;
+      padding: 34px 54px 42px;
+      color: white;
+      background: var(--ink);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.42;
+    }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 32px;
+    }
+    .compare-col {
+      min-height: 655px;
+      padding: 34px 30px;
+      border-top: 12px solid var(--teal);
+      background: white;
+      box-shadow: 0 0 0 2px var(--line);
+    }
+    .compare-col.did { border-top-color: var(--coral); }
+    .compare-col h3 { font-size: 35px; }
+    .meter {
+      display: flex;
+      gap: 8px;
+      margin: 24px 0 28px;
+    }
+    .meter i {
+      width: 44px;
+      height: 14px;
+      background: var(--line);
+    }
+    .meter.real i:nth-child(-n+4) { background: var(--teal); }
+    .meter.unreal i:first-child { background: var(--coral); }
+    .clean-list {
+      margin: 20px 0 0;
+      padding-left: 1.2em;
+    }
+    .clean-list li { margin-bottom: 16px; }
+    .tip {
+      margin-top: 28px;
+      padding: 24px 28px;
+      color: white;
+      background: var(--ink);
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .steps {
+      display: grid;
+      gap: 22px;
+      margin-top: 30px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--line);
+    }
+    .step:last-child { border-bottom: 0; }
+    .step-num {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--teal);
+      border-radius: 50%;
+      font: 900 27px/1 Arial, sans-serif;
+    }
+    .warning {
+      margin-top: 26px;
+      padding: 24px 28px;
+      border: 3px solid var(--coral);
+      background: var(--coral-soft);
+    }
+    .warning .wrong {
+      color: var(--coral);
+      text-decoration: line-through;
+      font: 800 26px/1.45 Arial, sans-serif;
+    }
+    .warning .right {
+      color: var(--teal);
+      font: 800 26px/1.45 Arial, sans-serif;
+    }
+    .quiz-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+    .question {
+      padding: 22px 0;
+      border-top: 2px solid var(--line);
+    }
+    .question:first-of-type { border-top: 0; }
+    .qtext {
+      margin-bottom: 14px;
+      font: 800 25px/1.4 Arial, sans-serif;
+    }
+    .qzh {
+      margin-top: 6px;
+      color: #18313a;
+      font-size: 20px;
+      font-weight: 600;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .option {
+      padding: 15px 18px;
+      border: 2px solid var(--line);
+      background: white;
+      font: 700 21px/1.35 Arial, sans-serif;
+    }
+    .blank {
+      display: inline-block;
+      min-width: 150px;
+      border-bottom: 3px solid var(--ink);
+    }
+    .answers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .answer {
+      padding: 23px;
+      border: 2px solid var(--line);
+      background: white;
+    }
+    .answer .num {
+      color: var(--coral);
+      font: 900 24px/1 Arial, sans-serif;
+    }
+    .answer .ans {
+      margin-top: 10px;
+      font: 800 22px/1.45 Arial, sans-serif;
+    }
+    .answer .why {
+      margin-top: 9px;
+      color: #18313a;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .closing {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 70px;
+      padding: 25px;
+      color: white;
+      background: var(--teal);
+      font-size: 25px;
+      font-weight: 800;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="card cover" id="card-1">
+      <img src="assets/cover.png" alt="">
+      <div class="cover-title">
+        <div class="unit">GRAMMAR NOTE</div>
+        <h1><span>IF I KNEW</span><br>&amp; <span>I WISH I KNEW</span></h1>
+        <p class="sub">过去式，说的却是“现在”</p>
+      </div>
+      <div class="cover-foot">现实里不知道，想象中会怎么做？</div>
+      <span class="page">1 / 10</span>
+    </section>
+
+    <section class="card scene one" id="card-2">
+      <img src="assets/scene-reality.png" alt="">
+      <div class="scene-title">剧情 01｜现实</div>
+      <div class="bubble b1">
+        <div class="speaker">SARAH</div>
+        <div class="dialogue">I want to phone Paul, but I don’t know his number.</div>
+        <div class="translation">我想给 Paul 打电话，但我不知道他的号码。</div>
+      </div>
+      <div class="bubble b2">
+        <div class="speaker">THE FACT</div>
+        <div class="dialogue">Sarah <span class="hl-did">doesn’t know</span> Paul’s number.</div>
+        <div class="translation">现实是：Sarah 不知道 Paul 的号码，所以无法打电话。</div>
+      </div>
+      <div class="scene-caption">本课的起点：先看清<b>现在的事实</b>，再想象一个与事实不同的现在。</div>
+      <span class="page" style="color:#fff">2 / 10</span>
+    </section>
+
+    <section class="card scene two" id="card-3">
+      <img src="assets/scene-imagined.png" alt="">
+      <div class="scene-title">剧情 02｜想象</div>
+      <div class="bubble b1">
+        <div class="speaker">SARAH</div>
+        <div class="dialogue">I’d phone him if I <span class="hl-did">knew</span> his number.</div>
+        <div class="translation">如果我知道他的号码，我就会给他打电话。</div>
+      </div>
+      <div class="bubble b2">
+        <div class="speaker">SARAH</div>
+        <div class="dialogue">I wish I <span class="hl-did">knew</span> his number.</div>
+        <div class="translation">真希望我知道他的号码。</div>
+      </div>
+      <div class="scene-caption">两句中的 <b>knew</b> 都不是过去时间，而是在表达：<b>现在我并不知道</b>。</div>
+      <span class="page" style="color:#fff">3 / 10</span>
+    </section>
+
+    <section class="card" id="card-4">
+      <header class="topbar"><strong>一眼看懂</strong><span>假设结果 vs 遗憾愿望</span></header>
+      <div class="content">
+        <h2>同样用过去式，<br>表达的角度不同</h2>
+        <div class="compare">
+          <article class="compare-col">
+            <span class="tag">想象结果</span>
+            <h3 class="en hl-do">if I knew</h3>
+            <p><b>假设现在的事实不同</b>，说明在那个假设下会发生什么。</p>
+            <div class="example">
+              <div class="enline">I’d phone him if I knew his number.</div>
+              <div class="zh">如果我知道他的号码，我就会给他打电话。</div>
+            </div>
+            <p class="note">隐藏事实：I don’t know his number.</p>
+          </article>
+          <article class="compare-col did">
+            <span class="tag coral">表达遗憾</span>
+            <h3 class="en hl-did">I wish I knew</h3>
+            <p><b>现实不是自己想要的样子</b>，希望当前情况有所不同。</p>
+            <div class="example">
+              <div class="enline">I wish I knew his number.</div>
+              <div class="zh">真希望我知道他的号码。</div>
+            </div>
+            <p class="note">隐藏事实：I don’t know it, and I regret this.</p>
+          </article>
+        </div>
+        <div class="tip">共同点：过去式在这里表达“与现在事实有距离”，不是讲过去发生的事。</div>
+      </div>
+      <span class="page">4 / 10</span>
+    </section>
+
+    <section class="card" id="card-5">
+      <header class="topbar"><strong>语法解析</strong><span>现在事实的反面</span></header>
+      <div class="content">
+        <h2>先写事实，再把它“翻面”</h2>
+        <div class="rule"></div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div><h3>找出现在的真实情况</h3><p class="note">例如：I don’t have much time. 我现在没有多少时间。</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div><h3>把事实变成过去式假设</h3><p class="note"><span class="en">If I had more time, I’d learn Spanish.</span><br>如果我有更多时间，我会学西班牙语。</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div><h3>有遗憾时改用 wish</h3><p class="note"><span class="en">I wish I had more time.</span><br>真希望我有更多时间。</p></div>
+          </div>
+        </div>
+        <div class="formula">
+          <div class="box"><span class="tag">IF</span><div class="big-en hl-do">If + past</div><p class="note">主句：would / could</p></div>
+          <div class="arrow">→</div>
+          <div class="box"><span class="tag coral">WISH</span><div class="big-en hl-did">wish + past</div><p class="note">表达现在的遗憾</p></div>
+        </div>
+        <div class="tip">看到过去式，先别急着找过去时间。问自己：它是不是在表达“现在并非如此”？</div>
+      </div>
+      <span class="page">5 / 10</span>
+    </section>
+
+    <section class="card" id="card-6">
+      <header class="topbar"><strong>重点补充</strong><span>were、could 与常见错误</span></header>
+      <div class="content">
+        <h2>三个高频考点</h2>
+        <div class="rule"></div>
+        <div class="band">
+          <h3>1. 假设中常用 were</h3>
+          <div class="example"><div class="enline">If I <span class="hl-do">were</span> you, I wouldn’t buy it.</div><div class="zh">如果我是你，我不会买它。</div></div>
+          <p class="note">在 if 和 wish 后，I/he/she/it 都可以用 were；口语中 was 也常见。</p>
+        </div>
+        <div style="height:20px"></div>
+        <div class="band coral">
+          <h3>2. could = 能够</h3>
+          <div class="example"><div class="enline">I wish I <span class="hl-did">could</span> help you.</div><div class="zh">真希望我能帮你。（但我现在不能）</div></div>
+        </div>
+        <div class="warning">
+          <div class="wrong">If I would be rich ... ✕</div>
+          <div class="right">If I were rich, I would travel a lot. ✓</div>
+          <div class="wrong" style="margin-top:10px">I wish I would have more time. ✕</div>
+          <div class="right">I wish I had more time. ✓</div>
+          <p class="note">通常不在 if 从句或这种 wish 结构后直接使用 would。</p>
+        </div>
+      </div>
+      <span class="page">6 / 10</span>
+    </section>
+
+    <section class="card" id="card-7">
+      <header class="topbar"><strong>习题测验 01</strong><span>选择正确表达</span></header>
+      <div class="content">
+        <div class="quiz-intro"><h2>你会选哪句？</h2><span class="tag">先别看答案</span></div>
+        <div class="question">
+          <div class="qtext">1. I don’t know his number.<div class="qzh">我不知道他的号码，而且对此感到遗憾。</div></div>
+          <div class="options"><div class="option">A. I wish I know his number.</div><div class="option">B. I wish I knew his number.</div></div>
+        </div>
+        <div class="question">
+          <div class="qtext">2. Give advice to a friend.<div class="qzh">站在朋友的处境给出建议。</div></div>
+          <div class="options"><div class="option">A. If I were you, I’d go now.</div><div class="option">B. If I would be you, I’d go now.</div></div>
+        </div>
+        <div class="question">
+          <div class="qtext">3. Helen isn’t here, but you need her.<div class="qzh">Helen 不在这里，但你需要见她。</div></div>
+          <div class="options"><div class="option">A. I wish Helen were here.</div><div class="option">B. I wish Helen will be here.</div></div>
+        </div>
+        <div class="question">
+          <div class="qtext">4. You cannot fly.<div class="qzh">你不会飞，但希望自己有这种能力。</div></div>
+          <div class="options"><div class="option">A. I wish I can fly.</div><div class="option">B. I wish I could fly.</div></div>
+        </div>
+      </div>
+      <span class="page">7 / 10</span>
+    </section>
+
+    <section class="card" id="card-8">
+      <header class="topbar"><strong>习题测验 02</strong><span>完成句子</span></header>
+      <div class="content">
+        <div class="quiz-intro"><h2>填入正确形式</h2><span class="tag coral">6 题</span></div>
+        <div class="question"><div class="qtext">1. If I <span class="blank"></span> (know) her address, I would visit her.<div class="qzh">如果我知道她的地址，我会去看她。（但我不知道）</div></div></div>
+        <div class="question"><div class="qtext">2. I wish I <span class="blank"></span> (have) more free time.<div class="qzh">真希望我有更多空闲时间。</div></div></div>
+        <div class="question"><div class="qtext">3. If the soup <span class="blank"></span> (not / be) so salty, it would taste better.<div class="qzh">如果汤没这么咸，味道会更好。</div></div></div>
+        <div class="question"><div class="qtext">4. I wish Anna <span class="blank"></span> (be) here.<div class="qzh">真希望 Anna 在这里。</div></div></div>
+        <div class="question"><div class="qtext">5. If I <span class="blank"></span> (can) speak French, I could apply for the job.<div class="qzh">如果我会说法语，我就能申请这份工作。</div></div></div>
+        <div class="question"><div class="qtext">6. If you didn’t go to bed so late, you <span class="blank"></span> (not / be) tired all the time.<div class="qzh">如果你不总是晚睡，就不会一直这么累。</div></div></div>
+      </div>
+      <span class="page">8 / 10</span>
+    </section>
+
+    <section class="card" id="card-9">
+      <header class="topbar"><strong>习题答案</strong><span>答案 + 隐藏事实</span></header>
+      <div class="content">
+        <h2>答案与判断依据</h2>
+        <div class="answers">
+          <div class="answer"><div class="num">选择 1</div><div class="ans">B. I wish I knew his number.</div><div class="why">现在不知道，用过去式表达遗憾。</div></div>
+          <div class="answer"><div class="num">选择 2</div><div class="ans">A. If I were you, I’d go now.</div><div class="why">假设自己处于对方的位置。</div></div>
+          <div class="answer"><div class="num">选择 3</div><div class="ans">A. I wish Helen were here.</div><div class="why">事实：Helen 现在不在这里。</div></div>
+          <div class="answer"><div class="num">选择 4</div><div class="ans">B. I wish I could fly.</div><div class="why">could 表示希望拥有当前没有的能力。</div></div>
+          <div class="answer"><div class="num">填空 1–3</div><div class="ans">1. knew<br>2. had<br>3. wasn’t / weren’t</div><div class="why">均表示与现在事实不同。</div></div>
+          <div class="answer"><div class="num">填空 4–6</div><div class="ans">4. were / was<br>5. could<br>6. wouldn’t be</div><div class="why">wish/if 后用过去形式，结果用 would。</div></div>
+        </div>
+        <div class="closing">最后口诀：<span class="en">if + past</span> 想象另一种现在；<span class="en">wish + past</span> 遗憾现在并非如此。</div>
+      </div>
+      <span class="page">9 / 10</span>
+    </section>
+
+    <section class="card scene" id="card-10">
+      <img src="assets/cover.png" alt="" style="filter:brightness(.82)">
+      <div class="cover-title" style="top:105px;color:white;text-shadow:0 3px 12px rgba(0,0,0,.4)">
+        <div class="unit">GRAMMAR NOTE</div>
+        <h1 style="font-family:'Microsoft YaHei',sans-serif;font-size:82px;color:white">答案见评论区</h1>
+        <p class="sub" style="font-family:Arial,sans-serif;font-size:38px">ANSWERS IN THE COMMENTS</p>
+      </div>
+      <div class="cover-foot">保存笔记，再用自己的现实情况造一个 wish 句子</div>
+      <span class="page" style="color:#fff">10 / 10</span>
+    </section>
+  </main>
+</body>
+</html>
